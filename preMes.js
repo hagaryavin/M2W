@@ -77,6 +77,7 @@ function getData() {
         email:ele.email,
            timeformsent: changeTimeZone(new Date(ele.timeformsent), 'Asia/Jerusalem'),
           row: ele.row,
+            inpanel:false,
         };
         if (ele.fixedname !== "") newPerson.name = ele.fixedname;
         if (ele.fixedphone !== "") newPerson.guestphone = ele.fixedphone;
@@ -98,13 +99,22 @@ function getData() {
         );
         if (newPerson.chain === "") {
           if (ele.chaintwo !== "") newPerson.chain = ele.chaintwo;
-          if (ele.chainthree !== "") newPerson.chain = ele.chainthree;
+          if (ele.chainthree !== "") {
+              newPerson.chain = ele.chainthree;
+               newPerson.inpanel=true;
+                                     }
           if (ele.chainfour !== "") newPerson.chain = ele.chainfour;
           if (ele.chainfive !== "") newPerson.chain = ele.chainfive;
             if (ele.chainsix !== "") newPerson.chain = ele.chainsix;
 
         }
-        if (ele.fixedchain !== "") newPerson.chain = ele.fixedchain;
+        if (ele.fixedchain !== "") {
+            newPerson.chain = ele.fixedchain;
+            newPerson.inpanel=false;
+                    if(ele.fixedchain.includes("פאנל")){
+                        newPerson.inpanel=true;
+                    }
+        }
         if (ele.fixedtopicofstory !== "")
           newPerson.title = ele.fixedtopicofstory;
         allPeople.push(newPerson);
@@ -337,6 +347,9 @@ function cutMess(linesArr, messType) {
     }
     if (linesArr[i].includes("title")) {
       linesArr[i] = linesArr[i].replace("title", currPerson.title);
+    }
+    if(linesArr[i].includes("10 דק'")&&currPerson.inpanel===true){
+        linesArr[i] = linesArr[i].replace("10 דק'", "15 דק'");
     }
     if (linesArr[i] !== "") {
       if (linesArr[i + 1] !== "end") {
