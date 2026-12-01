@@ -559,7 +559,7 @@ function getData(x) {
                         
                     }
                      //////////////15 condition
-                        if (
+                    /*    if (
                         (newPerson.danadate < today ||
                             (newPerson.danadate.getDate() === today.getDate() &&
                                 newPerson.danadate.getMonth() === today.getMonth() &&
@@ -590,7 +590,7 @@ function getData(x) {
                                 "add"
                             );
                         }
-                    }
+                    }*/
                     if(inDate){
                         console.log(newPerson);
                     }
@@ -1037,7 +1037,7 @@ function getDataEng(x) {
                             );
                         }
                     }
-                    if (
+                   /* if (
                         (newPerson.danadate < today ||
                             (newPerson.danadate.getDate() === today.getDate() &&
                                 newPerson.danadate.getMonth() === today.getMonth() &&
@@ -1066,7 +1066,7 @@ function getDataEng(x) {
                                 "add"
                             );
                         }
-                    }
+                    }*/
                     if(inDate){
                         console.log(newPerson);
                     }
