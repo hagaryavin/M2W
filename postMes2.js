@@ -54,6 +54,7 @@ var chainOption;
 var allChains = [];
 var newChain = {};
 var currChain = {};
+var currPerson = {};
 var chainDataURL =
   "https://script.google.com/macros/s/AKfycbz7IgSM1Rhei0PPSgEHwxD_YHtyevYhZt32Mje9asUeGE20_J8a59XYw0xNFJMxjDKXKA/exec";
 getChainData();
@@ -89,6 +90,7 @@ function getData() {
           row: rowCount,
              timeformsent: changeTimeZone(new Date(ele.timeformsent), 'Asia/Jerusalem'),
           row: ele.row,
+            inpanel:false,
         };
         if (ele.fixedname !== "") newPerson.name = ele.fixedname;
         if (ele.fixedphone !== "") newPerson.phone = ele.fixedphone;
@@ -99,11 +101,22 @@ function getData() {
           newPerson.interviewerphone = ele.fixedinterviewerphone;
         if (newPerson.chain === "") {
           if (ele.chaintwo !== "") newPerson.chain = ele.chaintwo;
-          if (ele.chainthree !== "") newPerson.chain = ele.chainthree;
+          if (ele.chainthree !== "") {
+              newPerson.chain = ele.chainthree;
+               newPerson.inpanel=true;
+                                     }
           if (ele.chainfour !== "") newPerson.chain = ele.chainfour;
+          if (ele.chainfive !== "") newPerson.chain = ele.chainfive;
             if (ele.chainsix !== "") newPerson.chain = ele.chainsix;
+
         }
-        if (ele.fixedchain !== "") newPerson.chain = ele.fixedchain;
+        if (ele.fixedchain !== "") {
+            newPerson.chain = ele.fixedchain;
+            newPerson.inpanel=false;
+                    if(ele.fixedchain.includes("פאנל")){
+                        newPerson.inpanel=true;
+                    }
+        }
         allPeople.push(newPerson);
         personOption = document.createElement("option");
         personOption.value =
@@ -265,6 +278,9 @@ var crewMem;
         .getElementById("peopleList")
         .value.split(" + ");
       linesArr[i] = linesArr[i].replace("fullNameOfGuest", nameAndChain[0]);
+    }
+      if(linesArr[i].includes("ראיון המלא")&&currPerson.inpanel===true){
+        linesArr[i] = linesArr[i].replace("ראיון המלא", "פאנל");
     }
     if (linesArr[i].includes("link555")) {
       linesArr[i] = linesArr[i].replace("link555", document.getElementById("link555").value);
@@ -569,6 +585,7 @@ function submitData() {
       allPeople[i].name === nameAndChain[0] &&
       fixChainFromData(allPeople[i].chain) === nameAndChain[1]
     ) {
+         currPerson = allPeople[i];
       console.log("row num:" + allPeople[i].row);
       document.getElementById("chainName").value = fixChainFromData(
         allPeople[i].chain
